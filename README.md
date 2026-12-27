@@ -9,11 +9,11 @@ Want to check the downstairs TV from bed or get the sound back from a laptop in 
 ## Install the desktop app
 
 - **Windows 10 or 11, x64.** Run `RokuAudioHub-Setup.exe`. Windows may ask for administrator approval to let the Roku send audio. For a portable copy, extract `RokuAudioHub-windows.zip` and keep the three programs together. Run `RokuAudioHub.exe`. The remote uses Microsoft Edge WebView2.
-- **Mac, macOS 14.2 or newer.** Open `RokuAudioHub-mac.dmg` and drag Roku Audio Hub into Applications. Allow local network access when prompted. The app runs natively on Apple silicon and Intel. Look in the menu bar.
+- **Mac, macOS 14.2 or newer.** Open the Apple menu and choose **About This Mac**. Download [Apple silicon](https://github.com/jackneil/roku-audio-hub-releases/releases/latest/download/RokuAudioHub-mac-arm64.dmg) for an Apple M-series chip or [Intel](https://github.com/jackneil/roku-audio-hub-releases/releases/latest/download/RokuAudioHub-mac-x86_64.dmg) for an Intel processor. The [universal download](https://github.com/jackneil/roku-audio-hub-releases/releases/latest/download/RokuAudioHub-mac.dmg) works on both. Open the disk image and drag Roku Audio Hub into Applications. Allow local network access when prompted. Look in the menu bar.
 - **Ubuntu 22.04+, Debian 12+ and Raspberry Pi OS 12+.** Download `roku-audio-hub_amd64.deb` for an x64 PC or `roku-audio-hub_arm64.deb` for ARM64. Run `sudo apt install ./roku-audio-hub_amd64.deb` in your downloads folder, substituting your file name. Use a desktop with tray icons and install WebKitGTK 4.1 for the remote.
 - **Other Linux distributions.** Download `roku-audio-hub-linux-x86_64.tar.gz` or `roku-audio-hub-linux-aarch64.tar.gz` and follow the instructions inside. You need glibc 2.35 or newer and ALSA.
 
-The Windows installer and programs are signed. Apple has notarized the Mac app and disk image. To check a download, compare its SHA-256 digest with the matching line in `SHA256SUMS.txt` from the same release. Use `Get-FileHash` on Windows, `shasum -a 256` on macOS or `sha256sum` on Linux followed by the file name.
+The Windows installer and programs are signed. Apple has notarized the Mac app and all three disk images. To check a download, compare its SHA-256 digest with the matching line in `SHA256SUMS.txt` from the same release. Use `Get-FileHash` on Windows, `shasum -a 256` on macOS or `sha256sum` on Linux followed by the file name.
 
 ## Start here
 
