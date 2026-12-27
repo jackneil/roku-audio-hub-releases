@@ -26,7 +26,7 @@ The Windows installer and programs are signed. Apple has notarized the Mac app a
 Run Roku Home Hub once for the whole house. After you set up phone access, save two bookmarks. The dashboard shows all your Rokus. The remote controls the one you pick. Both work with your laptop shut.
 
 - **The TV is silent.** Open the dashboard. If the sound is going to a [connected computer](#show-computer-names), tap **Stop** next to its name. The app stops listening at its next check-in. **TV speakers on** restores the TV output. If an app reconnects directly, turn off **Listen here** in that app.
-- **You left the TV on downstairs.** Open the remote, pick the room and turn the TV off. To let a show run a little longer, choose **More** and set a sleep timer. On TVs that support power control, the hub turns the TV off even if you close the browser. Restarting the hub clears the timer.
+- **You left the TV on downstairs.** On TVs that support power control, pick the room on the remote and turn the TV off. Or choose **More** and set a sleep timer. The timer keeps running after you close the browser. If the hub can't confirm that the sound is back on the TV, it leaves the TV on. Restarting the hub clears the timer.
 - **Two people want headphones for the same show.** [Set up shared listening](#share-one-tv-between-two-computers). Each person uses headphones connected to their own computer. The phone is the remote.
 
 ### Install on Linux
@@ -78,9 +78,14 @@ services:
 
 3. Run `sh install.sh` again. Check for **Den shared** under **Stand-ins** on the dashboard.
 4. Quit the app on each computer. Add `"Den shared": "192.0.2.15"` with your second address to the `rokus` object in `config.json`. For a new file, use `{"rokus":{"Den shared":"192.0.2.15"}}` with your address. Keep any existing settings.
-5. Restart both apps, select **Den shared** on each and turn on **Listen here**. To stop both streams, choose **TV speakers on** under **Stand-ins**. Choose **Resume private listening** there before you listen through the hub again.
+5. On each listening computer, allow incoming audio from the hub's second address on UDP ports 6970 and 6971. A firewall rule that only allows the Roku won't cover shared listening.
+6. Restart both apps, select **Den shared** on each and turn on **Listen here**. To stop both streams, choose **TV speakers on** under **Stand-ins**. Choose **Resume private listening** there before you listen through the hub again.
 
-The hub keeps viewing activity on the Linux computer for 30 days. To stop it and keep the data, run `docker compose down` in the install directory. The included README covers upgrades.
+### Stop or upgrade the hub
+
+The hub keeps viewing activity on the Linux computer for 30 days. To stop it and keep the data, run `docker compose down` in the install directory.
+
+For an upgrade, unpack the new version into a separate private folder. Copy your old `.env` into it. If you set up shared listening, copy `compose.override.yaml` too. Run `sh install.sh` in the new folder.
 
 ## Troubleshooting
 
